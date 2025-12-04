@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Personal Carbon Footprint Tracker</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    {% include "header.html" %}
+
+    <main class="page-container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      {% if not user_registered %}
+      <div class="card">
+        <p>
+          The app was unable to register with the Charizard service. Check that the
+          service is running at <code>http://127.0.0.1:8080</code> and restart
+          this Flask server.
+        </p>
+      </div>
+      {% endif %}
+
+      <section class="card">
+        <h2>Transportation History</h2>
+
+        {% if events %}
+        <div class="history-list">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Mode</th>
+                <th>Distance (km)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for e in events %}
+              <tr>
+                <td>{{ e.date_str }}</td>
+                <td class="mode-cell">{{ e.mode|capitalize }}</td>
+                <td>{{ "%.2f"|format(e.distance_km) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="empty-state">
+          No transportation events yet. Click “Add Transportation Event” to get
+          started.
+        </p>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2>Analytics</h2>
+        {% if analytics %}
+        <div class="analytics-grid">
+          <div class="analytics-item">
+            <h3>Last 7 Days</h3>
+            <p class="analytics-value">
+              {{ "%.2f"|format(analytics.last_7d_kg_co2) }} kg CO₂
+            </p>
+          </div>
+          <div class="analytics-item">
+            <h3>Last 30 Days</h3>
+            <p class="analytics-value">
+              {{ "%.2f"|format(analytics.last_30d_kg_co2) }} kg CO₂
+            </p>
+          </div>
+          <div class="analytics-item">
+            <h3>Lifetime</h3>
+            <p class="analytics-value">
+              {{ "%.2f"|format(analytics.lifetime_kg_co2) }} kg CO₂
+            </p>
+          </div>
+        </div>
+        {% elif events %}
+        <p>
+          You have transportation events, but analytics could not be loaded from
+          the carbon service.
+        </p>
+        {% else %}
+        <p>Add a few transportation events to see your analytics here.</p>
+        {% endif %}
+      </section>
+
+      <section class="card">
+        <h2>Suggestions</h2>
+        {% if suggestions %}
+        <ul class="suggestions-list">
+          {% for s in suggestions %}
+          <li>{{ s }}</li>
+          {% endfor %}
+        </ul>
+        {% elif events %}
+        <p>No suggestions available at the moment.</p>
+        {% else %}
+        <p>
+          Once you log some trips, we’ll show suggestions here for reducing your
+          carbon footprint.
+        </p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
