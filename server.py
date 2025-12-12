@@ -7,14 +7,14 @@ from typing import List, Dict, Optional
 app = Flask(__name__)
 app.secret_key = "dev-secret-key"  # for flash messages
 
-BASE_API_URL = "http://127.0.0.1:8080"
+BASE_API_URL = "https://charizard-carbon-estimator-901787757680.us-east1.run.app/"
 
-# Will be populated at startup by register_client()
+# will be populated at startup by register_client()
 USER_ID: Optional[str] = None
 API_KEY: Optional[str] = None
 
-# In-memory transport history (does not persist across server restarts)
-# Each event: {"mode": str, "distance_km": float, "date_str": "YYYY-MM-DD"}
+# in-memory only transport history (does not persist across server restarts)
+# each event has the form: {"mode": str, "distance_km": float, "date_str": "YYYY-MM-DD"}
 transport_events: List[Dict] = []
 
 
