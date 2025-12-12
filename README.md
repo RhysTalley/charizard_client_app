@@ -12,9 +12,8 @@ Welcome to the client application for the Charizard carbon estimation service. T
 
 ## Running the Service
 
-0. (Optionally) Create a Python virtual environment with `python -m venv venv` and activate it with `source venv/bin/activate`.
-1. Install necessary requirments via `pip3 install -r requirements.txt`.
-2. Ensure that the Charizard service is running locally on your machine on port 8080.
+1. Create a Python virtual environment with `python -m venv venv` and activate it with `source venv/bin/activate`.
+2. Install necessary requirments via `pip3 install -r requirements.txt`.
 3. Run the client app via `python3 server.py`.
 
 ## Multiple Client Instances
@@ -23,12 +22,12 @@ This client web app is designed such that you can estbalish multiple client inst
 
 - In order to run two client services, the `find_free_port` function searches for an open port starting at port 5000, which is the default. This removes the dependency of the client on a specific port, allowing multiple clients to coexist.
 - The server is able to tell the clients apart via the `user_id` and API key that is passed to each client instance upon startup (via an invokation of the register endpoint). On all requests, the service expects a matching `(user_id, API_key)` pair to be passed. Since each individual client will call register, each one will have a distinct `(user_id, API_key)` pair which it will pass along on all of it's requests. This allows the server to easily tell distinct clients apart.
-- Test this out yourself! Open two terminal windos and run `python3 server.py` in both of them. You should see them be hosted on different ports, and all analytics data/transportation logs should be distinct and separate. 
+- Test this out yourself! Open two terminal windows and run `python3 server.py` in both of them. You should see them be hosted on different ports, and all analytics data/transportation logs should be distinct and separate. 
 
 ## End-to-End Testing
 
 - This client code also includes a small testing suite used for End-to-End testing on our service. This test suite is located within `tests/client_e2e.py` and can be run as follows:
-	1. Ensure that one instance of a client is running in a separate terminal. Take note of the address it's running on (e.g. `http://localhost:5001`). 
+	1. Ensure that a fresh instance of a client is running in a separate terminal. This client should not have made any requests yet. Take note of the address it's running on (e.g. `http://localhost:5001`). 
 	2. In a new terminal window, navigate into the `tests` directory and run `python3 client_e2e.py <client_address>` where `<client_address>` is full address that the client you just started is running on.
 
 ![Homepage](resources/test_output.png)
