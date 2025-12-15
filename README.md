@@ -10,7 +10,7 @@ Welcome to the client application for the Charizard carbon estimation service. T
 2. The frontend uses HTML, CSS, and Bootstrap
 3. The Python `requests` library is used to make API calls to the main service
 
-## Running the Service
+## Running the Client
 
 1. Create a Python virtual environment with `python -m venv venv` and activate it with `source venv/bin/activate`.
 2. Install necessary requirments via `pip3 install -r requirements.txt`.
